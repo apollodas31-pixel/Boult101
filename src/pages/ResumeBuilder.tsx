@@ -10,6 +10,7 @@ import { ResumeProvider } from '../contexts/ResumeContext';
 import { TemplateProvider } from '../contexts/TemplateContext';
 import { templates } from '../data/templates';
 import { useResume } from '../contexts/ResumeContext';
+import { ResumeCanvas } from '../components/resume/ResumeCanvas';
 
 type ViewMode = 'editor' | 'templateSelector';
 
@@ -27,11 +28,87 @@ const ResumeBuilder: React.FC<ResumeBuilderProps> = ({ onDashboardClick, isNewRe
   
   const ResumeContent = () => {
     const { resume } = useResume();
-    const template = templates.find(t => t.id === resume.templateId) || templates[0];
-    const TemplateComponent = template.component;
+    const [currentPageIndex, setCurrentPageIndex] = useState(0);
+    const [totalPages, setTotalPages] = useState(1);
     const previewContainerRef = useRef<HTMLDivElement>(null);
     const headerRef = useRef<HTMLDivElement>(null);
     const formContainerRef = useRef<HTMLDivElement>(null);
+
+    // Map Resume to ResumeData for canvas
+    function mapResumeToResumeData(resume: any): import("../types/resume").ResumeData {
+      const personal = resume.personalDetails || {};
+      return {
+        personalInfo: {
+          fullName: [personal.firstName, personal.lastName].filter(Boolean).join(' '),
+          email: personal.email || '',
+          phone: personal.phone || '',
+          location: personal.address || '',
+      city: personal.city || '',
+      country: personal.country || '',
+      jobTitle: personal.jobTitle || '',
+          website: personal.website || '',
+          linkedin: personal.linkedin || '',
+          photo: personal.photo || '',
+        },
+        summary: resume.summary || '',
+        workExperience: (resume.employmentHistory || []).map((job: any) => ({
+          position: job.jobTitle || '',
+          company: job.employer || '',
+          startDate: job.startDate || '',
+          endDate: job.endDate || '',
+          description: job.description ? job.description.split(/\n|•|\*/).map((s: string) => s.trim()).filter(Boolean) : [],
+          location: job.city || '',
+        })),
+        education: (resume.education || []).map((edu: any) => ({
+          degree: edu.degree || '',
+          field: edu.description || '',
+          institution: edu.school || edu.institution || '',
+          startDate: edu.startDate || '',
+          endDate: edu.endDate || '',
+          gpa: edu.gpa || '',
+        })),
+        skills: (resume.skills || []).map((skill: any) => ({
+          name: skill.name || '',
+          level: skill.level || '',
+        })),
+        certifications: (resume.certifications || []).map((cert: any) => ({
+          name: cert.name || '',
+          institution: cert.institution || cert.issuer || '',
+          date: cert.date || '',
+          description: cert.description || '',
+        })),
+        projects: (resume.projects || []).map((proj: any) => ({
+          name: proj.name || '',
+          organization: proj.organization || '',
+          startDate: proj.startDate || '',
+          endDate: proj.endDate || '',
+          description: proj.description || '',
+        })),
+        internships: (resume.internships || []).map((intern: any) => ({
+          position: intern.position || '',
+          company: intern.company || '',
+          startDate: intern.startDate || '',
+          endDate: intern.endDate || '',
+          description: intern.description || '',
+        })),
+        hobbies: (resume.hobbies || []).map((h: any) => ({
+          name: h.name || '',
+          description: h.description || '',
+        })),
+        languages: (resume.languages || []).map((lang: any) => ({
+          name: lang.name || '',
+          proficiency: lang.proficiency || '',
+        })),
+        customSections: (resume.customSections || []).map((sec: any) => ({
+          title: sec.title || '',
+          items: (sec.items || []).map((it: any) => ({
+            title: it.title || '',
+            date: it.date || '',
+            description: it.description || '',
+          }))
+        })),
+      };
+    }
 
     // Handle scroll effect on sticky header
     useEffect(() => {
@@ -320,23 +397,23 @@ const ResumeBuilder: React.FC<ResumeBuilderProps> = ({ onDashboardClick, isNewRe
               ref={previewContainerRef} 
               className="flex-1 flex items-center justify-center w-full h-full bg-[#f1f1f4]"
             >
-              <div 
-                className="bg-white shadow-xl max-w-full max-h-full"
-                style={{ 
-                  width: `${595 * previewScale}px`,
-                  height: `${842 * previewScale}px`,
-                  position: 'relative',
-                  overflow: 'hidden',
+              <div
+                className="bg-white shadow-xl flex items-center justify-center"
+                style={{
+                  maxWidth: '100%',
+                  maxHeight: '100%',
+                  aspectRatio: '794 / 1123',
+                  padding: 0,
+                  margin: 'auto',
                 }}
               >
-                <div style={{
-                  transform: `scale(${previewScale})`,
-                  transformOrigin: 'top left',
-                  width: '595px',
-                  height: '842px'
-                }}>
-                  <TemplateComponent resume={resume} scale={1} />
-                </div>
+                <ResumeCanvas 
+                  resumeData={mapResumeToResumeData(resume)}
+                  currentPageIndex={currentPageIndex}
+                  setTotalPages={setTotalPages}
+                  templateId={resume.templateId}
+                  accentColor={resume.accentColor}
+                />
               </div>
             </div>
 
@@ -344,21 +421,21 @@ const ResumeBuilder: React.FC<ResumeBuilderProps> = ({ onDashboardClick, isNewRe
             <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 z-10">
               <div className="flex items-center bg-gray-200 rounded-full px-2 py-1 shadow-md">
                 <button 
-                  className={`p-2 rounded-md hover:bg-gray-100 ${currentPage === 1 ? 'text-gray-300 cursor-not-allowed' : 'text-gray-500'}`}
-                  onClick={prevPage}
-                  disabled={currentPage === 1}
+                  className={`p-2 rounded-md hover:bg-gray-100 ${currentPageIndex === 0 ? 'text-gray-300 cursor-not-allowed' : 'text-gray-500'}`}
+                  onClick={() => setCurrentPageIndex(i => Math.max(i - 1, 0))}
+                  disabled={currentPageIndex === 0}
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="black" className="w-5 h-5">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
                   </svg>
                 </button>
                 <div className="mx-4 text-sm font-medium text-gray-600">
-                  {currentPage} / {totalPages}
+                  {currentPageIndex + 1} / {totalPages}
                 </div>
                 <button 
-                  className={`p-2 rounded-md hover:bg-gray-100 ${currentPage === totalPages ? 'text-gray-300 cursor-not-allowed' : 'text-gray-500'}`}
-                  onClick={nextPage}
-                  disabled={currentPage === totalPages}
+                  className={`p-2 rounded-md hover:bg-gray-100 ${currentPageIndex === totalPages - 1 ? 'text-gray-300 cursor-not-allowed' : 'text-gray-500'}`}
+                  onClick={() => setCurrentPageIndex(i => Math.min(i + 1, totalPages - 1))}
+                  disabled={currentPageIndex === totalPages - 1}
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="black" className="w-5 h-5">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />

@@ -3,8 +3,7 @@ import { useResume } from '../../contexts/ResumeContext';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import { format, parse } from 'date-fns';
-import ReactQuill from 'react-quill';
-import 'react-quill/dist/quill.snow.css';
+import RichTextEditor from '../ui/rich-text-editor';
 
 interface InternshipsFormProps {}
 

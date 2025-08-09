@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunkresume_io_frontend=self.webpackChunkresume_io_frontend||[]).push([[721],{21190:(e,n,t)=>{t.d(n,{G:()=>o});const o=e=>{"loading"!==document.readyState?window.queueMicrotask(e):document.addEventListener("DOMContentLoaded",e,{once:!0})}},21798:(e,n,t)=>{t.d(n,{B:()=>o});const o=()=>{try{return window.self!==window.top}catch(e){return!0}}},61175:e=>{e.exports={}}}]);
+//# sourceMappingURL=721.0f4569f913272f21bb6f.js.map

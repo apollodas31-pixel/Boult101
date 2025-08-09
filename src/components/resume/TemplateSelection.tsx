@@ -22,7 +22,7 @@ const categorizedTemplates: Record<TemplateCategory, string[]> = {
   'Clear': ['clear'],
   'Balanced': [],
   'Classic': [],
-  'Professional': [],
+  'Professional': ['maeve'],
   'Pastel': [],
   'Industrial': [],
   'Traditional': [],

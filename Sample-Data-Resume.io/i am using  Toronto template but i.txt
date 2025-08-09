@@ -1,0 +1,68 @@
+i am using  Toronto template but i noticed when there is too much data its not creating a new page . check the image to understand the issue . also check resume.io codes to understand how its handling it. Each resume section is rendered into a DOM element (off-screen):
+
+Measured using element.scrollHeight or element.getBoundingClientRect().height.
+
+Accumulated height is compared against a page limit (1123px).
+
+When the threshold is hit, it starts a new page.
+
+🧩 Pagination Control
+They maintain a state like currentPageIndex.
+
+Arrow buttons update that state.
+
+The canvas area only shows one page at a time (not scrollable view).
+
+Here's How Resume.io Handles Data Overflow and Multi-Page Rendering
+✅ 1. Resume Rendering is Done on <canvas>
+Each page of the resume is drawn onto a <canvas> of size:
+
+html
+Copy
+Edit
+<canvas width="522" height="738"></canvas>
+This is a scaled A4 page, drawn via code — not HTML elements.
+
+✅ 2. Content is Split Manually Into Pages
+Resume.io does not use scrolling. Instead, it:
+
+Renders a set of resume sections (name, work history, education, etc.).
+
+Measures content height or block heights.
+
+Groups content into “pages” based on available canvas height.
+
+Each group is rendered on a new canvas.
+
+🔄 3. Pagination Logic (Behind the Scenes)
+They likely use a height accumulator to determine how many sections fit on a page:
+
+ts
+Copy
+Edit
+let pages: Page[] = [];
+let currentPage: Section[] = [];
+let currentHeight = 0;
+
+for (let section of resumeSections) {
+  const estimatedHeight = measure(section);
+  if (currentHeight + estimatedHeight > PAGE_HEIGHT) {
+    pages.push(currentPage);
+    currentPage = [section];
+    currentHeight = estimatedHeight;
+  } else {
+    currentPage.push(section);
+    currentHeight += estimatedHeight;
+  }
+}
+pages.push(currentPage);
+This matches the visual evidence: canvas per page, split after full sections.
+
+🔄 4. Canvas Rendering Logic
+Internally, Resume.io uses a rendering engine (likely in React) that:
+
+Converts section data (experience, education, etc.) into drawing commands.
+
+Draws those onto a canvas context (ctx.fillText, ctx.drawImage, etc.).
+
+When the page’s vertical space is exhausted, it creates a new canvas and continues drawing on the next.

@@ -2,9 +2,59 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="icon" type="image/svg+xml" href="/src/assets/veo-logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Resume Builder Implementation</title>
+    <title>VeoResume | Professional Resume Builder with AI Tools</title>
+    
+    <!-- PWA Support -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#2563eb" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="apple-touch-icon" href="/src/assets/veo-logo.svg" />
+    
+    <!-- Primary Meta Tags -->
+    <meta name="description" content="Create professional, ATS-optimized resumes with VeoResume. Our AI-powered tools help you craft perfect resumes, analyze skills gaps, prepare for interviews, and get hired faster." />
+    <meta name="keywords" content="resume builder, AI resume, ATS resume checker, resume templates, professional resume, job application, career tools, interview preparation, skill gap analysis, resume templates" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://nemos-veo-res.netlify.app/" />
+    <meta property="og:title" content="VeoResume | Professional Resume Builder with AI Tools" />
+    <meta property="og:description" content="Create professional, ATS-optimized resumes with VeoResume. Our AI-powered tools help you craft perfect resumes, analyze skills gaps, prepare for interviews, and get hired faster." />
+    <meta property="og:image" content="https://nemos-veo-res.netlify.app/public/resume-preview.png" />
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://nemos-veo-res.netlify.app/" />
+    <meta property="twitter:title" content="VeoResume | Professional Resume Builder with AI Tools" />
+    <meta property="twitter:description" content="Create professional, ATS-optimized resumes with VeoResume. Our AI-powered tools help you craft perfect resumes, analyze skills gaps, prepare for interviews, and get hired faster." />
+    <meta property="twitter:image" content="https://nemos-veo-res.netlify.app/public/resume-preview.png" />
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://nemos-veo-res.netlify.app/" />
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "VeoResume",
+        "applicationCategory": "BusinessApplication",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "operatingSystem": "Web",
+        "description": "AI-powered resume builder with ATS optimization, skill gap analysis, and interview preparation tools.",
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.8",
+          "ratingCount": "250"
+        }
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

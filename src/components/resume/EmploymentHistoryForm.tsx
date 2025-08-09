@@ -1,7 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useResume } from '../../contexts/ResumeContext';
-import ReactQuill from 'react-quill';
-import 'react-quill/dist/quill.snow.css';
+import RichTextEditor from '../ui/rich-text-editor';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import { format, parse } from 'date-fns';
@@ -677,83 +676,18 @@ const EmploymentHistoryForm: React.FC<EmploymentHistoryFormProps> = () => {
                 )}
                 
                 <div className="bg-gray-50 rounded border border-gray-300">
-                  <ReactQuill 
+                  <RichTextEditor 
                     value={description}
                     onChange={setDescription}
-                    modules={modules}
-                    formats={formats}
-                    theme="snow"
                     placeholder="e.g. Created and implemented lesson plans based on child-led interests and curiosities."
                     className="bg-gray-50 min-h-[150px] description-editor"
                   />
                 </div>
                 
-                {/* Add custom CSS to remove the divider line */}
+                {/* Add custom CSS for the editor */}
                 <style dangerouslySetInnerHTML={{__html: `
-                  /* Style the editor to match other form fields */
-                  .description-editor .ql-editor {
-                    border-top: none !important;
-                  }
-                  .description-editor .ql-container {
-                    border-top: none !important;
-                    border: none !important;
-                    border-bottom-left-radius: 0.375rem;
-                    border-bottom-right-radius: 0.375rem;
-                  }
-                  .description-editor .ql-toolbar {
-                    border-bottom: 1px solid #E5E7EB !important;
+                  .description-editor {
                     background-color: #F9FAFB !important;
-                    border-top-left-radius: 0.375rem;
-                    border-top-right-radius: 0.375rem;
-                    padding-bottom: 8px;
-                    border-left: none !important;
-                    border-right: none !important;
-                    border-top: none !important;
-                  }
-                  /* Fix spacing */
-                  .description-editor .ql-toolbar.ql-snow + .ql-container.ql-snow {
-                    border: none !important;
-                  }
-                  .description-editor .ql-toolbar,
-                  .description-editor .ql-container {
-                    border-radius: 0;
-                  }
-                  .description-editor .ql-container {
-                    background-color: #F9FAFB !important;
-                  }
-                  .description-editor .ql-editor {
-                    background-color: #F9FAFB !important;
-                    min-height: 120px;
-                    font-size: 14px;
-                    color: #374151;
-                  }
-                  /* Focus state to match other inputs */
-                  .description-editor:focus-within {
-                    outline: 2px solid transparent;
-                    outline-offset: 2px;
-                    border-color: #3B82F6;
-                    box-shadow: 0 0 0 1px #3B82F6;
-                  }
-                  .description-editor .ql-editor::placeholder {
-                    color: #9CA3AF;
-                  }
-                  .description-editor .ql-toolbar .ql-stroke {
-                    stroke: #6B7280;
-                  }
-                  .description-editor .ql-toolbar .ql-fill {
-                    fill: #6B7280;
-                  }
-                  .description-editor .ql-toolbar button:hover .ql-stroke {
-                    stroke: #4B5563;
-                  }
-                  .description-editor .ql-toolbar button:hover .ql-fill {
-                    fill: #4B5563;
-                  }
-                  .description-editor .ql-toolbar button.ql-active .ql-stroke {
-                    stroke: #4F46E5;
-                  }
-                  .description-editor .ql-toolbar button.ql-active .ql-fill {
-                    fill: #4F46E5;
                   }
                   
                   /* Animation for notification */

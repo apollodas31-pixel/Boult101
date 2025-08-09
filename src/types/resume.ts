@@ -12,6 +12,7 @@ export interface PersonalDetails {
   drivingLicense?: string;
   dateOfBirth?: string;
   nationality?: string;
+  gender?: string;
 }
 
 export interface EmploymentHistory {
@@ -28,6 +29,7 @@ export interface EmploymentHistory {
 export interface Education {
   id: string;
   school: string;
+  institution?: string;
   degree: string;
   startDate: string;
   endDate: string;
@@ -39,7 +41,7 @@ export interface Education {
 export interface Skill {
   id: string;
   name: string;
-  level: number;
+  level: string | number;
   category?: string;
 }
 
@@ -67,6 +69,7 @@ export interface Certification {
   id: string;
   name: string;
   institution: string;
+  issuer?: string;
   date: string;
   description: string;
 }
@@ -114,12 +117,14 @@ export interface Reference {
 
 export interface Resume {
   id: string;
+  dbId: string | null;
+  isEmptyResume?: boolean;
+  templateId: string;
   personalDetails: PersonalDetails;
   employmentHistory: EmploymentHistory[];
   education: Education[];
   skills: Skill[];
   summary: string;
-  templateId: string;
   accentColor: string;
   fontSettings: FontSettings;
   paperFormat: PaperFormat;
@@ -134,6 +139,8 @@ export interface Resume {
 }
 
 export type ResumeAction =
+  | { type: 'SET_DB_ID'; payload: string }
+  | { type: 'SET_USER_PROFILE'; payload: any }
   | { type: 'UPDATE_PERSONAL_DETAILS'; payload: Partial<PersonalDetails> }
   | { type: 'ADD_EMPLOYMENT'; payload: EmploymentHistory }
   | { type: 'UPDATE_EMPLOYMENT'; payload: { index: number; employment: EmploymentHistory } }
@@ -155,4 +162,119 @@ export type ResumeAction =
   | { type: 'UPDATE_PROJECTS'; payload: Project[] }
   | { type: 'UPDATE_INTERNSHIPS'; payload: Internship[] }
   | { type: 'UPDATE_HOBBIES'; payload: Hobby[] }
-  | { type: 'UPDATE_LANGUAGES'; payload: Language[] };
+  | { type: 'UPDATE_LANGUAGES'; payload: Language[] }
+  | { type: 'RESET_RESUME'; payload: Resume };
+
+// --- CANVAS RENDERING TYPES ---
+
+/**
+ * ResumeData: Minimal shape for canvas rendering, mapped from Resume or ResumeState
+ */
+export interface ResumeData {
+  personalInfo: {
+    fullName: string;
+    email: string;
+    phone: string;
+    location?: string;
+    website?: string;
+    linkedin?: string;
+    photo?: string;
+    jobTitle?: string;
+    city?: string;
+    country?: string;
+  };
+  summary: string;
+  workExperience: Array<{
+    position: string;
+    company: string;
+    startDate: string;
+    endDate: string;
+    description: string[];
+    location?: string;
+  }>;
+  education: Array<{
+    degree: string;
+    field: string;
+    institution: string;
+    startDate: string;
+    endDate: string;
+    gpa?: string;
+  }>;
+  skills: Array<{
+    name: string;
+    level: string | number;
+  }>;
+  certifications?: Array<{
+    name: string;
+    institution: string;
+    date: string;
+    description?: string;
+  }>;
+  projects?: Array<{
+    name: string;
+    organization?: string;
+    startDate: string;
+    endDate: string;
+    description?: string;
+  }>;
+  internships?: Array<{
+    position: string;
+    company: string;
+    startDate: string;
+    endDate: string;
+    description?: string;
+  }>;
+  hobbies?: Array<{
+    name: string;
+    description?: string;
+  }>;
+  languages?: Array<{
+    name: string;
+    proficiency: string;
+  }>;
+  customSections?: Array<{
+    title: string;
+    items: Array<{ title: string; date?: string; description?: string }>;
+  }>;
+}
+
+/**
+ * CanvasSection: Section to be rendered on a page
+ */
+export interface CanvasSection {
+  type: 'header' | 'summary' | 'experience' | 'education' | 'skills' | 'certifications' | 'projects' | 'internships' | 'languages' | 'hobbies' | 'custom';
+  content: any;
+  height: number;
+  y: number;
+}
+
+/**
+ * ResumePage: Single rendered page containing sections
+ */
+export interface ResumePage {
+  sections: CanvasSection[];
+  totalHeight: number;
+}
+
+export interface ResumeState {
+  id: string; // This is the client-side UUID
+  dbId: string | null; // This will hold the database ID after it's saved
+  isEmptyResume?: boolean;
+  templateId: string;
+  personalDetails: PersonalDetails;
+  employmentHistory: EmploymentHistory[];
+  education: Education[];
+  skills: Skill[];
+  summary: string;
+  accentColor: string;
+  fontSettings: FontSettings;
+  paperFormat: PaperFormat;
+  updatedAt: string;
+  createdAt: string;
+  customSections?: CustomSection[];
+  certifications?: Certification[];
+  projects?: Project[];
+  internships?: Internship[];
+  hobbies?: Hobby[];
+  languages?: Language[];
+}

@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { useResume } from '../../contexts/ResumeContext';
-import ReactQuill from 'react-quill';
-import 'react-quill/dist/quill.snow.css';
+import RichTextEditor from '../ui/rich-text-editor';
 
 interface HobbiesFormProps {}
 

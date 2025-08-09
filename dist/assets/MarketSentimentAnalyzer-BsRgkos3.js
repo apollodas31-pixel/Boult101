@@ -1,0 +1,24 @@
+import{r,j as e,k as m,t as y,$ as x,a0 as j,q as b}from"./index-CsE5AfVM.js";const D=()=>{const[s,o]=r.useState(null),[h,n]=r.useState(!1),[c,l]=r.useState(null),i=async()=>{n(!0),l(null);try{const t=localStorage.getItem("marketSentimentData"),a=localStorage.getItem("marketSentimentTimestamp");if(t&&a){const f=JSON.parse(t),p=parseInt(a,10);if((Date.now()-p)/(1e3*60*60)<24){o(f),n(!1);return}}const u=await b.generateText(`
+        Act as an expert market analyst with access to the latest tech industry hiring trends.
+        Provide a concise analysis of the current job market, focusing on which major tech companies are actively hiring and which ones are conducting layoffs or hiring freezes.
+        
+        Return ONLY a valid JSON object with the following structure:
+        {
+          "summary": "A brief 2-3 sentence overview of the current tech job market trends",
+          "trends": [
+            {
+              "name": "Company Name",
+              "status": "hiring" or "layoff",
+              "details": "Brief 1 sentence explanation with specific details about their hiring or layoff situation"
+            }
+          ]
+        }
+        
+        Constraints:
+        - Include exactly 6 companies in the trends array
+        - Ensure the data is factually accurate based on real, recent market information
+        - Include 3-4 companies that are actively hiring and 2-3 that are conducting layoffs
+        - For companies that are hiring, focus on those with the most open positions
+        - For companies with layoffs, focus on those with significant recent workforce reductions
+        - Do not include any fictional or made-up information
+      `),d={...JSON.parse(u.replace(/```json/g,"").replace(/```/g,"")),lastUpdated:new Date().toISOString()};o(d),localStorage.setItem("marketSentimentData",JSON.stringify(d)),localStorage.setItem("marketSentimentTimestamp",Date.now().toString())}catch(t){console.error("Error fetching market sentiment data:",t),l("Failed to analyze market trends. Please try again later.")}finally{n(!1)}};r.useEffect(()=>{i()},[]);const g=t=>{const a=new Date(t);return`${a.toLocaleDateString()} at ${a.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}`};return e.jsxs("div",{className:"bg-white rounded-lg shadow-md overflow-hidden border border-gray-200 w-full",children:[e.jsx("div",{className:"bg-gradient-to-r from-blue-50 to-indigo-50 p-3 border-b border-gray-200",children:e.jsxs("h3",{className:"text-md font-semibold text-gray-800 flex items-center",children:[e.jsx(m,{className:"mr-2 text-blue-600"}),"Market Sentiment Analyzer"]})}),e.jsx("div",{className:"p-3",children:h?e.jsxs("div",{className:"flex items-center justify-center py-4",children:[e.jsx(y,{className:"w-5 h-5 text-blue-500 animate-spin mr-2"}),e.jsx("p",{className:"text-gray-500 text-sm",children:"Analyzing market trends..."})]}):c?e.jsxs("div",{className:"text-center py-3",children:[e.jsx("p",{className:"text-red-500 text-sm mb-2",children:c}),e.jsxs("button",{onClick:i,className:"px-3 py-1 bg-blue-600 text-white text-xs rounded-lg hover:bg-blue-700 transition flex items-center justify-center mx-auto",children:[e.jsx(x,{className:"mr-1"})," Try Again"]})]}):s?e.jsxs("div",{children:[e.jsxs("div",{className:"mb-3 p-2 bg-gray-50 rounded-lg",children:[e.jsx("p",{className:"text-gray-700 text-xs",children:s.summary}),e.jsxs("p",{className:"text-xs text-gray-500 mt-1",children:["Last updated: ",g(s.lastUpdated)]})]}),e.jsxs("div",{className:"grid grid-cols-2 gap-3",children:[e.jsxs("div",{children:[e.jsxs("h4",{className:"font-medium text-green-700 flex items-center mb-1 text-xs",children:[e.jsx(m,{className:"mr-1"})," Companies Hiring"]}),e.jsx("div",{className:"space-y-1 max-h-24 overflow-y-auto",children:s.trends.filter(t=>t.status==="hiring").map((t,a)=>e.jsxs("div",{className:"p-1 bg-green-50 border border-green-100 rounded-md",children:[e.jsx("p",{className:"font-medium text-gray-800 text-xs",children:t.name}),e.jsx("p",{className:"text-gray-600 text-xs leading-tight",children:t.details})]},a))})]}),e.jsxs("div",{children:[e.jsxs("h4",{className:"font-medium text-red-700 flex items-center mb-1 text-xs",children:[e.jsx(j,{className:"mr-1"})," Recent Layoffs"]}),e.jsx("div",{className:"space-y-1 max-h-24 overflow-y-auto",children:s.trends.filter(t=>t.status==="layoff").map((t,a)=>e.jsxs("div",{className:"p-1 bg-red-50 border border-red-100 rounded-md",children:[e.jsx("p",{className:"font-medium text-gray-800 text-xs",children:t.name}),e.jsx("p",{className:"text-gray-600 text-xs leading-tight",children:t.details})]},a))})]})]}),e.jsxs("button",{onClick:i,className:"mt-2 px-2 py-1 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition text-xs flex items-center justify-center mx-auto",children:[e.jsx(x,{className:"mr-1 h-3 w-3"})," Refresh"]})]}):null})]})};export{D as default};
